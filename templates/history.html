@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set active_page = "history" %}
+
+{% block title %}SlideWise AI — History{% endblock %}
+{% block header_title %}History{% endblock %}
+{% block header_subtitle %}Your recent slide explanations{% endblock %}
+
+{% block content %}
+{% if entries %}
+<div class="results-list">
+    {% for entry in entries %}
+        <a href="{{ url_for('history_detail', entry_id=entry.id) }}" class="history-card" style="display:block; text-decoration:none; color:inherit;">
+            <div class="history-head">
+                <span class="history-title">
+                    {{ entry.filename or "Untitled" }}
+                    — {{ entry.slide_count }} slide{{ 's' if entry.slide_count != 1 else '' }}
+                </span>
+                <span class="history-meta">{{ entry.date.split('T')[0] }} {{ entry.date.split('T')[1][:5] if 'T' in entry.date else '' }}</span>
+            </div>
+            <div class="slide-text" style="font-size: 13px;">
+                {{ entry.preview }}{% if entry.preview|length >= 220 %}…{% endif %}
+            </div>
+        </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <p>No history yet. Upload a presentation or document to get started.</p>
+</div>
+{% endif %}
+{% endblock %}

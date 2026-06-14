@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% set active_page = "upload" %}
+
+{% block title %}SlideWise AI — Error{% endblock %}
+{% block header_title %}Something went wrong{% endblock %}
+{% block header_subtitle %}{{ error }}{% endblock %}
+
+{% block topbar_extra %}
+<span class="status-badge" style="background: var(--error-bg); color: var(--error-text);">
+    <span class="dot" style="background: var(--error-text);"></span>
+    Error
+</span>
+{% endblock %}
+
+{% block content %}
+<div class="error-card">
+    <div class="error-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {{ error }}
+    </div>
+    <p>{{ message }}</p>
+</div>
+
+<div class="actions">
+    <a href="/" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Go back
+    </a>
+</div>
+{% endblock %}

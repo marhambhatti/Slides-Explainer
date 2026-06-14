@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% set active_page = "upload" %}
+
+{% block title %}SlideWise AI — Upload{% endblock %}
+{% block header_title %}Upload presentation{% endblock %}
+{% block header_subtitle %}Get clear AI explanations for every slide{% endblock %}
+
+{% block topbar_extra %}
+<span class="status-badge">
+    <span class="dot"></span>
+    Ready
+</span>
+{% endblock %}
+
+{% block content %}
+<div class="upload-card">
+    <form class="upload-form" action="/upload" method="post" enctype="multipart/form-data" id="upload-form">
+        <div class="file-input-wrapper">
+            <label class="dropzone" id="dropzone">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="dz-title" id="dz-title">Click to upload or drag &amp; drop</span>
+                <span class="dz-subtitle" id="dz-subtitle">.pptx, .ppt, .pdf, .docx files</span>
+                <input type="file" name="ppt" accept=".pptx,.ppt,.pdf,.docx" required id="file-input">
+            </label>
+        </div>
+        <button type="submit" class="submit-btn" id="submit-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>
+            Explain my slides
+        </button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const fileInput = document.getElementById('file-input');
+    const dzTitle = document.getElementById('dz-title');
+    const dzSubtitle = document.getElementById('dz-subtitle');
+    const dropzone = document.getElementById('dropzone');
+    const form = document.getElementById('upload-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) {
+            dzTitle.textContent = fileInput.files[0].name;
+            dzTitle.className = 'dz-filename';
+            dzSubtitle.textContent = 'Ready to upload';
+        }
+    });
+
+    ['dragenter', 'dragover'].forEach(evt =>
+        dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('dragover'); })
+    );
+    ['dragleave', 'drop'].forEach(evt =>
+        dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('dragover'); })
+    );
+    dropzone.addEventListener('drop', e => {
+        if (e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            fileInput.dispatchEvent(new Event('change'));
+        }
+    });
+
+    form.addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Explaining slides…';
+    });
+</script>
+{% endblock %}

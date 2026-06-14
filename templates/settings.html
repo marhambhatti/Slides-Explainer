@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% set active_page = "settings" %}
+
+{% block title %}SlideWise AI — Settings{% endblock %}
+{% block header_title %}Settings{% endblock %}
+{% block header_subtitle %}Appearance, data, and app info{% endblock %}
+
+{% block content %}
+<div class="settings-list">
+
+    <div class="settings-card">
+        <div class="group-label">Appearance</div>
+        <div class="settings-row">
+            <div class="settings-row-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <div>
+                    <div class="row-title">Dark mode</div>
+                    <div class="row-subtitle">Switch between light and dark themes</div>
+                </div>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="dark-mode-switch">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="settings-card">
+        <div class="group-label">Data</div>
+        <div class="settings-row">
+            <div class="settings-row-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                <div>
+                    <div class="row-title">Clear history</div>
+                    <div class="row-subtitle">Remove all saved slide explanations</div>
+                </div>
+            </div>
+            <form action="/history/clear" method="post" onsubmit="return confirm('Clear all history? This cannot be undone.');">
+                <button type="submit" class="btn-danger" id="clear-history-btn">Clear</button>
+            </form>
+        </div>
+        <div class="settings-row">
+            <div class="settings-row-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <div>
+                    <div class="row-title">AI provider</div>
+                    <div class="row-subtitle">Groq (Llama 3.3 70B)</div>
+                </div>
+            </div>
+            <span class="connected-badge">Connected</span>
+        </div>
+    </div>
+
+    <div class="settings-card">
+        <div class="group-label">About</div>
+        <div class="settings-row">
+            <div class="settings-row-left">
+                <div>
+                    <div class="row-title">SlideWise AI v1.0</div>
+                    <div class="row-subtitle">Built by Arham Bhatti</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const darkSwitch = document.getElementById('dark-mode-switch');
+    darkSwitch.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    darkSwitch.addEventListener('change', () => {
+        if (darkSwitch.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('slidewise-theme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('slidewise-theme', 'light');
+        }
+    });
+
+
+</script>
+{% endblock %}
